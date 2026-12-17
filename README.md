@@ -1,16 +1,9 @@
-# Bookstore_Management
-
-
 📚 Book Store Management & Sales Analysis (SQL)
-
 
 
 📌 Project Overview
 
-
 This project models an end-to-end relational database for a retail bookstore using MySQL. It covers database schema design, referential integrity using Primary and Foreign Keys, data manipulation, and business-focused SQL queries to analyze sales performance, customer purchasing behavior, and inventory movement.
-
-
 
 🗂️ Database Schema & ER Diagram
 
@@ -21,8 +14,6 @@ The database (bookstore_db) consists of 5 interconnected tables:
 • Order_Details: Junction table linking orders to specific books (order_detail_id as Primary Key, order_id & ISBN as Foreign Keys, quantity, price_each).
 • Employees: Tracks bookstore staff roles (employee_id as Primary Key, name, position).
 
-
-
 🛠️ SQL Skills Demonstrated
 
 • DDL & DML: CREATE DATABASE, CREATE TABLE, ALTER TABLE, INSERT INTO, UPDATE, DELETE
@@ -32,20 +23,22 @@ The database (bookstore_db) consists of 5 interconnected tables:
 • Relational Analysis: INNER JOIN, LEFT JOIN, Subqueries
 • Database Objects: CREATE VIEW
 
-
-
 🔍 Key Analytical Queries & Sample Outputs
 
 
 1. Identify Unsold Books (LEFT JOIN + IS NULL)
 
 sql
-SELECT books.ISBN, books.TITLE, books.Author, books.Price
-FROM books
-LEFT JOIN Order_Details ON books.ISBN = Order_Details.ISBN
+SELECT 
+    books.ISBN, 
+    books.TITLE, 
+    books.Author, 
+    books.Price 
+FROM books 
+LEFT JOIN Order_Details ON books.ISBN = Order_Details.ISBN 
 WHERE Order_Details.ISBN IS NULL;
 Use code with caution.
-Output:
+Sample Output:
 
 ISBN	TITLE	Author	Price
 1013
@@ -57,12 +50,13 @@ ISBN	TITLE	Author	Price
 2. High-Value Customers (Orders Exceeding ₹1,000 via Subquery)
 
 sql
-SELECT * FROM Customers
+SELECT * 
+FROM Customers 
 WHERE customer_id IN (
-    SELECT Orders.customer_id
-    FROM Orders
-    JOIN Order_Details ON Orders.order_id = Order_Details.order_id
-    GROUP BY Orders.order_id, Orders.customer_id
+    SELECT Orders.customer_id 
+    FROM Orders 
+    JOIN Order_Details ON Orders.order_id = Order_Details.order_id 
+    GROUP BY Orders.order_id, Orders.customer_id 
     HAVING SUM(Order_Details.quantity * Order_Details.price_each) > 1000
 );
 Use code with caution.
@@ -70,29 +64,24 @@ Use code with caution.
 3. View: Top 3 Highest-Value Orders
 
 sql
-CREATE VIEW Top_3_Orders AS
+CREATE VIEW Top_3_Orders AS 
 SELECT 
-    Orders.order_id,
-    SUM(Order_Details.quantity * Order_Details.price_each) AS Total_amount
-FROM Orders
-JOIN Order_Details ON Orders.order_id = Order_Details.order_id
-GROUP BY Orders.order_id
-ORDER BY Total_amount DESC
+    Orders.order_id, 
+    SUM(Order_Details.quantity * Order_Details.price_each) AS Total_amount 
+FROM Orders 
+JOIN Order_Details ON Orders.order_id = Order_Details.order_id 
+GROUP BY Orders.order_id 
+ORDER BY Total_amount DESC 
 LIMIT 3;
 
 SELECT * FROM Top_3_Orders;
 Use code with caution.
-
-
 
 💡 Key Business Insights
 
 • Top Revenue Month: June generated the highest net sales (₹3,344.00), driven by multi-item orders and repeat purchases.
 • Dead Stock Identification: 2 out of 20 catalog titles (The White Tiger and 1984) recorded zero orders, highlighting candidates for promotional discounting.
 • Order Fulfillment: 2 orders were cancelled out of 20 total transactions, making it critical to exclude 'Cancelled' statuses when calculating net revenue.
-
-
-
 
 🚀 How to Run This Project
 
